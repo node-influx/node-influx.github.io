@@ -1,8 +1,8 @@
 # node-influx.github.io
 
-This repository contains auto-generated docs from the [node-influx](https://github.com/node-influx/node-influx) repo. Changes are improvements are more than welcome, please submit them to that repo, not here!
+This repository contains auto-generated docs from the [node-influx](https://github.com/node-influx/node-influx) repo. Please make documentation changes in that repository.
 
-To build these docs, have an fully `npm install`-ed copy of node-influx and use the `./build` script:
+To build these docs, install dependencies in a local copy of node-influx and use the `./build` script. It writes the current TypeDoc site to `docs/`; the old ESDoc pages remain available at their existing paths.
 
 ```
 ➜  node-influx.github.io git:(master) ✗ ./build

@@ -37,7 +37,7 @@
 <hr/>
 <h2 id="installation" class="tsd-anchor-link">Installation<a href="#installation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>For Node, simply:</p>
-<pre><code>$ npm install --save influx
+<pre><code>$ npm install influx@^5.13.2
 </code></pre>
 <p>For browsers, see the <a href="https://node-influx.github.io/docs/documents/examples_browser-setup.html">browser setup</a> instructions.</p>
 <h2 id="features" class="tsd-anchor-link">Features<a href="#features" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
@@ -51,7 +51,14 @@
 <p>Version 5.x.x is compatible with InfluxDB 1.x on Node 4 on onwards, and modern browsers</p>
 <p>Version 4.x.x is compatible with InfluxDB 0.9.x - 0.13.x on Node 0.12 and onwards</p>
 <p>Version 3.x.x is compatible with InfluxDB 0.8.x - 3.x will no longer have updates by core contributers, please consider upgrading.</p>
+<h2 id="security" class="tsd-anchor-link">Security<a href="#security" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p><a href="https://github.com/node-influx/node-influx/security/advisories/new">Report a vulnerability privately</a>. Remove credentials and private data from reports.</p>
 <h2 id="usage" class="tsd-anchor-link">Usage<a href="#usage" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>For tag and field values in an InfluxQL <code>WHERE</code> clause, use unquoted placeholders. The client sends the values separately from the query text.</p>
+<pre><code class="js"><span class="hl-0">influx</span><span class="hl-1">.</span><span class="hl-2">query</span><span class="hl-1">(</span><span class="hl-3">&quot;SELECT * FROM response_times WHERE host = $host&quot;</span><span class="hl-1">, {</span><br/><span class="hl-1">  </span><span class="hl-0">placeholders:</span><span class="hl-1"> { </span><span class="hl-0">host:</span><span class="hl-1"> </span><span class="hl-3">&quot;server-1&quot;</span><span class="hl-1"> },</span><br/><span class="hl-1">});</span>
+</code><button type="button">Copy</button></pre>
+
+<p>If you use <code>Influx.escape.stringLit()</code> to format a string literal, pass the original string without pre-escaping quotes or backslashes.</p>
 <ul>
 <li><a href="https://node-influx.github.io/docs/classes/index.InfluxDB.html">API Documentation</a></li>
 <li><a href="https://node-influx.github.io/docs/documents/examples_express_response_times_readme.html">Tutorials &amp; Examples</a></li>
@@ -78,6 +85,7 @@
 <li><a href="#installation"><span>Installation</span></a></li>
 <li><a href="#features"><span>Features</span></a></li>
 <li><a href="#compatibility"><span>Compatibility</span></a></li>
+<li><a href="#security"><span>Security</span></a></li>
 <li><a href="#usage"><span>Usage</span></a></li></ul></div></details></div>
 <div class="site-menu">
 <nav class="tsd-navigation"><a href="modules.html">node-influx</a>

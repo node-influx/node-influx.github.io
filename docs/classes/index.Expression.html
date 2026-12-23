@@ -18,7 +18,7 @@ untrusted input.</p>
 </div>
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-example">
-<h4 class="tsd-anchor-link" id="example">Example<a href="#example" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">e</span><span class="hl-0"> </span><span class="hl-5">=&gt;</span><span class="hl-0"> </span><span class="hl-1">e</span><br/><span class="hl-0">  .</span><span class="hl-7">field</span><span class="hl-0">(</span><span class="hl-4">&#39;host&#39;</span><span class="hl-0">).</span><span class="hl-1">equals</span><span class="hl-0">.</span><span class="hl-7">value</span><span class="hl-0">(</span><span class="hl-4">&#39;ares.peet.io&#39;</span><span class="hl-0">)</span><br/><span class="hl-0">  .</span><span class="hl-1">or</span><br/><span class="hl-0">  .</span><span class="hl-7">field</span><span class="hl-0">(</span><span class="hl-4">&#39;host&#39;</span><span class="hl-0">).</span><span class="hl-7">matches</span><span class="hl-0">(</span><span class="hl-12">/example</span><span class="hl-13">\.</span><span class="hl-12">com</span><span class="hl-14">$</span><span class="hl-12">/</span><span class="hl-0">)</span><br/><span class="hl-0">  .</span><span class="hl-1">or</span><br/><span class="hl-0">  .</span><span class="hl-7">expr</span><span class="hl-0">(</span><span class="hl-1">e</span><span class="hl-0"> </span><span class="hl-5">=&gt;</span><span class="hl-0"> </span><span class="hl-1">e</span><br/><span class="hl-0">    .</span><span class="hl-7">field</span><span class="hl-0">(</span><span class="hl-4">&#39;country&#39;</span><span class="hl-0">).</span><span class="hl-1">equals</span><span class="hl-0">.</span><span class="hl-7">value</span><span class="hl-0">(</span><span class="hl-4">&#39;US&#39;</span><span class="hl-0">)</span><br/><span class="hl-0">    .</span><span class="hl-1">and</span><br/><span class="hl-0">    .</span><span class="hl-7">field</span><span class="hl-0">(</span><span class="hl-4">&#39;state&#39;</span><span class="hl-0">).</span><span class="hl-1">equals</span><span class="hl-0">.</span><span class="hl-7">value</span><span class="hl-0">(</span><span class="hl-4">&#39;WA&#39;</span><span class="hl-0">));</span><br/><br/><span class="hl-11">// Generates:</span><br/><span class="hl-11">// &quot;host&quot; = &#39;ares.peet.io&#39; OR &quot;host&quot; ~= /example\.com$/ OR \</span><br/><span class="hl-11">//   (&quot;county&quot; = &#39;US&#39; AND &quot;state&quot; = &#39;WA&#39;)</span>
+<h4 class="tsd-anchor-link" id="example">Example<a href="#example" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">e</span><span class="hl-1"> </span><span class="hl-6">=&gt;</span><span class="hl-1"> </span><span class="hl-0">e</span><br/><span class="hl-1">  .</span><span class="hl-2">field</span><span class="hl-1">(</span><span class="hl-3">&#39;host&#39;</span><span class="hl-1">).</span><span class="hl-0">equals</span><span class="hl-1">.</span><span class="hl-2">value</span><span class="hl-1">(</span><span class="hl-3">&#39;ares.peet.io&#39;</span><span class="hl-1">)</span><br/><span class="hl-1">  .</span><span class="hl-0">or</span><br/><span class="hl-1">  .</span><span class="hl-2">field</span><span class="hl-1">(</span><span class="hl-3">&#39;host&#39;</span><span class="hl-1">).</span><span class="hl-2">matches</span><span class="hl-1">(</span><span class="hl-13">/example</span><span class="hl-12">\.</span><span class="hl-13">com</span><span class="hl-14">$</span><span class="hl-13">/</span><span class="hl-1">)</span><br/><span class="hl-1">  .</span><span class="hl-0">or</span><br/><span class="hl-1">  .</span><span class="hl-2">expr</span><span class="hl-1">(</span><span class="hl-0">e</span><span class="hl-1"> </span><span class="hl-6">=&gt;</span><span class="hl-1"> </span><span class="hl-0">e</span><br/><span class="hl-1">    .</span><span class="hl-2">field</span><span class="hl-1">(</span><span class="hl-3">&#39;country&#39;</span><span class="hl-1">).</span><span class="hl-0">equals</span><span class="hl-1">.</span><span class="hl-2">value</span><span class="hl-1">(</span><span class="hl-3">&#39;US&#39;</span><span class="hl-1">)</span><br/><span class="hl-1">    .</span><span class="hl-0">and</span><br/><span class="hl-1">    .</span><span class="hl-2">field</span><span class="hl-1">(</span><span class="hl-3">&#39;state&#39;</span><span class="hl-1">).</span><span class="hl-0">equals</span><span class="hl-1">.</span><span class="hl-2">value</span><span class="hl-1">(</span><span class="hl-3">&#39;WA&#39;</span><span class="hl-1">));</span><br/><br/><span class="hl-11">// Generates:</span><br/><span class="hl-11">// &quot;host&quot; = &#39;ares.peet.io&#39; OR &quot;host&quot; ~= /example\.com$/ OR \</span><br/><span class="hl-11">//   (&quot;county&quot; = &#39;US&#39; AND &quot;state&quot; = &#39;WA&#39;)</span>
 </code><button type="button">Copy</button></pre>
 
 </div></div></section>
@@ -29,7 +29,7 @@ untrusted input.</p>
 <li><a href="../interfaces/index.IExpressionTail.html" class="tsd-signature-type tsd-kind-interface">IExpressionTail</a></li>
 <li><a href="../interfaces/index.IBinaryOp.html" class="tsd-signature-type tsd-kind-interface">IBinaryOp</a></li></ul></section><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/45366f5d93adb6e3742bb54be0f3e14043c72f98/src/builder.ts#L130">src/builder.ts:130</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/v5.13.2/src/builder.ts#L130">src/builder.ts:130</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -88,7 +88,7 @@ untrusted input.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/index.IBinaryOp.html">IBinaryOp</a>.<a href="../interfaces/index.IBinaryOp.html#and">and</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/45366f5d93adb6e3742bb54be0f3e14043c72f98/src/builder.ts#L232">src/builder.ts:232</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/v5.13.2/src/builder.ts#L232">src/builder.ts:232</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="div"><span>div</span><a href="#div" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -100,7 +100,7 @@ untrusted input.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/index.IBinaryOp.html">IBinaryOp</a>.<a href="../interfaces/index.IBinaryOp.html#div">div</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/45366f5d93adb6e3742bb54be0f3e14043c72f98/src/builder.ts#L272">src/builder.ts:272</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/v5.13.2/src/builder.ts#L272">src/builder.ts:272</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="doesntmatch"><span>doesnt<wbr/>Match</span><a href="#doesntmatch" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -112,7 +112,7 @@ untrusted input.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/index.IBinaryOp.html">IBinaryOp</a>.<a href="../interfaces/index.IBinaryOp.html#doesntmatch">doesntMatch</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/45366f5d93adb6e3742bb54be0f3e14043c72f98/src/builder.ts#L296">src/builder.ts:296</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/v5.13.2/src/builder.ts#L296">src/builder.ts:296</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="equals"><span>equals</span><a href="#equals" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -124,7 +124,7 @@ untrusted input.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/index.IBinaryOp.html">IBinaryOp</a>.<a href="../interfaces/index.IBinaryOp.html#equals">equals</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/45366f5d93adb6e3742bb54be0f3e14043c72f98/src/builder.ts#L280">src/builder.ts:280</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/v5.13.2/src/builder.ts#L280">src/builder.ts:280</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="gt"><span>gt</span><a href="#gt" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -136,7 +136,7 @@ untrusted input.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/index.IBinaryOp.html">IBinaryOp</a>.<a href="../interfaces/index.IBinaryOp.html#gt">gt</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/45366f5d93adb6e3742bb54be0f3e14043c72f98/src/builder.ts#L312">src/builder.ts:312</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/v5.13.2/src/builder.ts#L312">src/builder.ts:312</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="gte"><span>gte</span><a href="#gte" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -148,7 +148,7 @@ untrusted input.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/index.IBinaryOp.html">IBinaryOp</a>.<a href="../interfaces/index.IBinaryOp.html#gte">gte</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/45366f5d93adb6e3742bb54be0f3e14043c72f98/src/builder.ts#L320">src/builder.ts:320</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/v5.13.2/src/builder.ts#L320">src/builder.ts:320</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="lt"><span>lt</span><a href="#lt" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -160,7 +160,7 @@ untrusted input.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/index.IBinaryOp.html">IBinaryOp</a>.<a href="../interfaces/index.IBinaryOp.html#lt">lt</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/45366f5d93adb6e3742bb54be0f3e14043c72f98/src/builder.ts#L328">src/builder.ts:328</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/v5.13.2/src/builder.ts#L328">src/builder.ts:328</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="lte"><span>lte</span><a href="#lte" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -172,7 +172,7 @@ untrusted input.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/index.IBinaryOp.html">IBinaryOp</a>.<a href="../interfaces/index.IBinaryOp.html#lte">lte</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/45366f5d93adb6e3742bb54be0f3e14043c72f98/src/builder.ts#L336">src/builder.ts:336</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/v5.13.2/src/builder.ts#L336">src/builder.ts:336</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="matches"><span>matches</span><a href="#matches" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -184,7 +184,7 @@ untrusted input.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/index.IBinaryOp.html">IBinaryOp</a>.<a href="../interfaces/index.IBinaryOp.html#matches">matches</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/45366f5d93adb6e3742bb54be0f3e14043c72f98/src/builder.ts#L288">src/builder.ts:288</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/v5.13.2/src/builder.ts#L288">src/builder.ts:288</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="minus"><span>minus</span><a href="#minus" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -196,7 +196,7 @@ untrusted input.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/index.IBinaryOp.html">IBinaryOp</a>.<a href="../interfaces/index.IBinaryOp.html#minus">minus</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/45366f5d93adb6e3742bb54be0f3e14043c72f98/src/builder.ts#L264">src/builder.ts:264</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/v5.13.2/src/builder.ts#L264">src/builder.ts:264</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="notequal"><span>not<wbr/>Equal</span><a href="#notequal" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -208,7 +208,7 @@ untrusted input.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/index.IBinaryOp.html">IBinaryOp</a>.<a href="../interfaces/index.IBinaryOp.html#notequal">notEqual</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/45366f5d93adb6e3742bb54be0f3e14043c72f98/src/builder.ts#L304">src/builder.ts:304</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/v5.13.2/src/builder.ts#L304">src/builder.ts:304</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="or"><span>or</span><a href="#or" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -220,7 +220,7 @@ untrusted input.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/index.IBinaryOp.html">IBinaryOp</a>.<a href="../interfaces/index.IBinaryOp.html#or">or</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/45366f5d93adb6e3742bb54be0f3e14043c72f98/src/builder.ts#L240">src/builder.ts:240</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/v5.13.2/src/builder.ts#L240">src/builder.ts:240</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="plus"><span>plus</span><a href="#plus" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -232,7 +232,7 @@ untrusted input.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/index.IBinaryOp.html">IBinaryOp</a>.<a href="../interfaces/index.IBinaryOp.html#plus">plus</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/45366f5d93adb6e3742bb54be0f3e14043c72f98/src/builder.ts#L248">src/builder.ts:248</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/v5.13.2/src/builder.ts#L248">src/builder.ts:248</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="times"><span>times</span><a href="#times" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -244,7 +244,7 @@ untrusted input.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/index.IBinaryOp.html">IBinaryOp</a>.<a href="../interfaces/index.IBinaryOp.html#times">times</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/45366f5d93adb6e3742bb54be0f3e14043c72f98/src/builder.ts#L256">src/builder.ts:256</a></li></ul></aside></div></li></ul></section></section></details>
+<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/v5.13.2/src/builder.ts#L256">src/builder.ts:256</a></li></ul></aside></div></li></ul></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -264,12 +264,12 @@ that can be chained on.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4>
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-example">
-<h4 class="tsd-anchor-link" id="example-1">Example<a href="#example-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">e</span><span class="hl-0">.</span><span class="hl-7">field</span><span class="hl-0">(</span><span class="hl-4">&#39;a&#39;</span><span class="hl-0">).</span><span class="hl-1">equals</span><span class="hl-0">.</span><span class="hl-7">value</span><span class="hl-0">(</span><span class="hl-4">&#39;b&#39;</span><span class="hl-0">)</span><br/><span class="hl-0">  .</span><span class="hl-1">or</span><span class="hl-0">.</span><span class="hl-7">expr</span><span class="hl-0">(</span><span class="hl-1">e</span><span class="hl-0"> </span><span class="hl-5">=&gt;</span><br/><span class="hl-0">    </span><span class="hl-1">e</span><span class="hl-0">.</span><span class="hl-7">field</span><span class="hl-0">(</span><span class="hl-4">&#39;b&#39;</span><span class="hl-0">).</span><span class="hl-1">equals</span><span class="hl-0">.</span><span class="hl-7">value</span><span class="hl-0">(</span><span class="hl-4">&#39;b&#39;</span><span class="hl-0">)</span><br/><span class="hl-0">    .</span><span class="hl-1">and</span><span class="hl-0">.</span><span class="hl-7">field</span><span class="hl-0">(</span><span class="hl-4">&#39;a&#39;</span><span class="hl-0">).</span><span class="hl-1">equals</span><span class="hl-0">.</span><span class="hl-7">value</span><span class="hl-0">(</span><span class="hl-4">&#39;c&#39;</span><span class="hl-0">))</span><br/><span class="hl-0">  .</span><span class="hl-7">toString</span><span class="hl-0">()</span><br/><span class="hl-11">// &quot;a&quot; = &#39;b&#39; OR (&quot;b&quot; = &#39;b&#39; AND &quot;a&quot; = &#39;c&#39;)</span>
+<h4 class="tsd-anchor-link" id="example-1">Example<a href="#example-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">e</span><span class="hl-1">.</span><span class="hl-2">field</span><span class="hl-1">(</span><span class="hl-3">&#39;a&#39;</span><span class="hl-1">).</span><span class="hl-0">equals</span><span class="hl-1">.</span><span class="hl-2">value</span><span class="hl-1">(</span><span class="hl-3">&#39;b&#39;</span><span class="hl-1">)</span><br/><span class="hl-1">  .</span><span class="hl-0">or</span><span class="hl-1">.</span><span class="hl-2">expr</span><span class="hl-1">(</span><span class="hl-0">e</span><span class="hl-1"> </span><span class="hl-6">=&gt;</span><br/><span class="hl-1">    </span><span class="hl-0">e</span><span class="hl-1">.</span><span class="hl-2">field</span><span class="hl-1">(</span><span class="hl-3">&#39;b&#39;</span><span class="hl-1">).</span><span class="hl-0">equals</span><span class="hl-1">.</span><span class="hl-2">value</span><span class="hl-1">(</span><span class="hl-3">&#39;b&#39;</span><span class="hl-1">)</span><br/><span class="hl-1">    .</span><span class="hl-0">and</span><span class="hl-1">.</span><span class="hl-2">field</span><span class="hl-1">(</span><span class="hl-3">&#39;a&#39;</span><span class="hl-1">).</span><span class="hl-0">equals</span><span class="hl-1">.</span><span class="hl-2">value</span><span class="hl-1">(</span><span class="hl-3">&#39;c&#39;</span><span class="hl-1">))</span><br/><span class="hl-1">  .</span><span class="hl-2">toString</span><span class="hl-1">()</span><br/><span class="hl-11">// &quot;a&quot; = &#39;b&#39; OR (&quot;b&quot; = &#39;b&#39; AND &quot;a&quot; = &#39;c&#39;)</span>
 </code><button type="button">Copy</button></pre>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/45366f5d93adb6e3742bb54be0f3e14043c72f98/src/builder.ts#L168">src/builder.ts:168</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/v5.13.2/src/builder.ts#L168">src/builder.ts:168</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="field"><span>field</span><a href="#field" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -286,7 +286,7 @@ automatically escaped.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/index.IExpressionTail.html">IExpressionTail</a>.<a href="../interfaces/index.IExpressionTail.html#field">field</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/45366f5d93adb6e3742bb54be0f3e14043c72f98/src/builder.ts#L150">src/builder.ts:150</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/v5.13.2/src/builder.ts#L150">src/builder.ts:150</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="tag"><span>tag</span><a href="#tag" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -303,7 +303,7 @@ automatically escaped.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/index.IExpressionTail.html">IExpressionTail</a>.<a href="../interfaces/index.IExpressionTail.html#tag">tag</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/45366f5d93adb6e3742bb54be0f3e14043c72f98/src/builder.ts#L139">src/builder.ts:139</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/v5.13.2/src/builder.ts#L139">src/builder.ts:139</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="tostring"><span>to<wbr/>String</span><a href="#tostring" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -314,7 +314,7 @@ automatically escaped.</p>
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/45366f5d93adb6e3742bb54be0f3e14043c72f98/src/builder.ts#L345">src/builder.ts:345</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/v5.13.2/src/builder.ts#L345">src/builder.ts:345</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="value"><span>value</span><a href="#value" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -340,7 +340,7 @@ if we cannot do so.</li>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/index.IExpressionTail.html">IExpressionTail</a>.<a href="../interfaces/index.IExpressionTail.html#value">value</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/45366f5d93adb6e3742bb54be0f3e14043c72f98/src/builder.ts#L188">src/builder.ts:188</a></li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in <a href="https://github.com/node-influx/node-influx/blob/v5.13.2/src/builder.ts#L188">src/builder.ts:188</a></li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

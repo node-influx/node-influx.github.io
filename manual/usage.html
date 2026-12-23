@@ -127,7 +127,7 @@ expect(myNanoDate.toNanoISOString()).to.equal(&apos;2016-10-09T03:58:00.23103560
 <p>Anything unclear? Have some remaining questions or found a bug? Feel free to <a href="https://github.com/node-influx/node-influx/issues/new">open an issue</a>, we respond quickly!</p>
 <h1 id="browser-setup">Browser Setup</h1>
 <p>For Node.js, <code>influx</code> can be installed and you can use it out of the box!</p>
-<pre><code><code class="source-code prettyprint">npm install --save influx@next</code>
+<pre><code><code class="source-code prettyprint">npm install --save influx@^5.13.2</code>
 </code></pre><p>For browsers, this will also work provided you have a bundler which can polyfill Node modules, such as Browserify, Webpack, Jspm, or Rollup with <a href="https://github.com/rollup/rollup-plugin-node-resolve">rollup-plugin-node-resolve</a>.</p>
 <p>However, at the time of writing, request timeouts will not work by default on any of these platforms until they update to the latest Node API changes. If this is an important feature for you, we recommend that you instruct your bundler to use our <a href="https://github.com/node-influx/stream-http">patched version</a> of <code>stream-http</code> as your <code>http</code> polyfill. You can install it via:</p>
 <pre><code><code class="source-code prettyprint">npm install --save node-influx/stream-http</code>

@@ -105,7 +105,7 @@ Hello world!
 ]</code>
 </code></pre>
 <p>Get started by installing and importing everything we need! This tutorial assumes you&apos;re running Node 6.</p>
-<pre><code><code class="source-code prettyprint">npm install influx express</code>
+<pre><code><code class="source-code prettyprint">npm install influx@^5.13.2 express</code>
 </code></pre><p>Now create a new file <code>app.js</code> and start writing:</p>
 <pre><code class="lang-js"><code class="source-code prettyprint">const Influx = require(&apos;../../&apos;)
 const express = require(&apos;express&apos;)
@@ -168,7 +168,7 @@ const app = express()</code>
 
   res.on(&apos;finish&apos;, () =&gt; {
     const duration = Date.now() - start
-    console.log(`Request to ${req.path} took ${duration}ms`);
+    console.log(`Request took ${duration}ms`);
 
     influx.writePoints([
       {
@@ -177,7 +177,7 @@ const app = express()</code>
         fields: { duration, path: req.path },
       }
     ]).catch(err =&gt; {
-      console.error(`Error saving data to InfluxDB! ${err.stack}`)
+      console.error("Could not save response time.")
     })
   })
   return next()
@@ -190,13 +190,13 @@ app.get(&apos;/&apos;, function (req, res) {
 app.get(&apos;/times&apos;, function (req, res) {
   influx.query(`
     select * from response_times
-    where host = ${Influx.escape.stringLit(os.hostname())}
+    where host = $host
     order by time desc
     limit 10
-  `).then(result =&gt; {
+  `, { placeholders: { host: os.hostname() } }).then(result =&gt; {
     res.json(result)
   }).catch(err =&gt; {
-    res.status(500).send(err.stack)
+    res.status(500).json({ error: "Could not load response times." })
   })
 })</code>
 </code></pre>
@@ -205,7 +205,7 @@ app.get(&apos;/times&apos;, function (req, res) {
 <ul>
 <li><a href="https://node-influx.github.io/class/src/index.js~InfluxDB.html#instance-method-writePoints">InfluxDB#writePoints</a></li>
 <li><a href="https://node-influx.github.io/class/src/index.js~InfluxDB.html#instance-method-query">InfluxDB#query</a></li>
-<li><a href="https://node-influx.github.io/variable/index.html#static-variable-escape">InfluxDB.escape.stringLit</a></li>
+<li><a href="/docs/documents/examples_express_response_times_readme.html">Current Express guide</a></li>
 </ul>
 </blockquote>
 <p>That&apos;s it! Go ahead and boot your app using <code>node app.js</code> and try it out! You can see the complete annotated the source code <a href="https://github.com/node-influx/node-influx/tree/master/examples/express_response_times">on Github here</a>.</p>

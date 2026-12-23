@@ -85,7 +85,7 @@ Hello world!
     &quot;path&quot;: &quot;/&quot;
   }
 ]</code>
-</code></pre><p>Get started by installing and importing everything we need! This tutorial assumes you&apos;re running Node 6.</p><pre><code><code class="source-code prettyprint">npm install influx express</code>
+</code></pre><p>Get started by installing and importing everything we need! This tutorial assumes you&apos;re running Node 6.</p><pre><code><code class="source-code prettyprint">npm install influx@^5.13.2 express</code>
 </code></pre><p>Now create a new file <code>app.js</code> and start writing:</p><pre><code class="lang-js"><code class="source-code prettyprint">const Influx = require(&quot;../../&quot;);
 const express = require(&quot;express&quot;);
 const http = require(&quot;http&quot;);
@@ -138,7 +138,7 @@ const app = express();</code>
 
   res.on(&quot;finish&quot;, () =&gt; {
     const duration = Date.now() - start;
-    console.log(`Request to ${req.path} took ${duration}ms`);
+    console.log(`Request took ${duration}ms`);
 
     influx
       .writePoints([
@@ -149,7 +149,7 @@ const app = express();</code>
         },
       ])
       .catch((err) =&gt; {
-        console.error(`Error saving data to InfluxDB! ${err.stack}`);
+        console.error("Could not save response time.");
       });
   });
   return next();
@@ -164,16 +164,15 @@ app.get(&quot;/times&quot;, function (req, res) {
     .query(
       `
     select * from response_times
-    where host = ${Influx.escape.stringLit(os.hostname())}
+    where host = $host
     order by time desc
     limit 10
-  `
-    )
+  `, { placeholders: { host: os.hostname() } })
     .then((result) =&gt; {
       res.json(result);
     })
     .catch((err) =&gt; {
-      res.status(500).send(err.stack);
+      res.status(500).json({ error: "Could not load response times." });
     });
 });</code>
 </code></pre><blockquote>
@@ -181,7 +180,7 @@ app.get(&quot;/times&quot;, function (req, res) {
 <ul>
 <li><a href="https://node-influx.github.io/class/src/index.js~InfluxDB.html#instance-method-writePoints">InfluxDB#writePoints</a></li>
 <li><a href="https://node-influx.github.io/class/src/index.js~InfluxDB.html#instance-method-query">InfluxDB#query</a></li>
-<li><a href="https://node-influx.github.io/variable/index.html#static-variable-escape">InfluxDB.escape.stringLit</a></li>
+<li><a href="/docs/documents/examples_express_response_times_readme.html">Current Express guide</a></li>
 </ul>
 </blockquote><p>That&apos;s it! Go ahead and boot your app using <code>node app.js</code> and try it out! You can see the complete annotated the source code <a href="https://github.com/node-influx/node-influx/tree/master/examples/express_response_times">on Github here</a>.</p></div>
         <a data-ice="link" href="manual/readme.html"></a>
@@ -220,7 +219,7 @@ expect(myNanoDate.toNanoISOString()).to.equal(&quot;2016-10-09T03:58:00.23103560
     </div>
 <div class="manual-card-wrap" data-ice="cards">
       <div class="manual-card">
-        <div data-ice="card"><h1>Browser Setup</h1><p>For Node.js, <code>influx</code> can be installed and you can use it out of the box!</p><pre><code><code class="source-code prettyprint">npm install --save influx@next</code>
+        <div data-ice="card"><h1>Browser Setup</h1><p>For Node.js, <code>influx</code> can be installed and you can use it out of the box!</p><pre><code><code class="source-code prettyprint">npm install --save influx@^5.13.2</code>
 </code></pre><p>For browsers, this will also work provided you have a bundler which can polyfill Node modules, such as Browserify, Webpack, Jspm, or Rollup with <a href="https://github.com/rollup/rollup-plugin-node-resolve">rollup-plugin-node-resolve</a>.</p><p>However, at the time of writing, request timeouts will not work by default on any of these platforms until they update to the latest Node API changes. If this is an important feature for you, we recommend that you instruct your bundler to use our <a href="https://github.com/node-influx/stream-http">patched version</a> of <code>stream-http</code> as your <code>http</code> polyfill. You can install it via:</p><pre><code><code class="source-code prettyprint">npm install --save node-influx/stream-http</code>
 </code></pre><p>You can tell Webpack to use this module by adding the following section in your <code>webpack.config.js</code>:</p><pre><code class="lang-js"><code class="source-code prettyprint">const http = path.resolve(__dirname, &quot;node_modules/stream-http/index.js&quot;);
 
@@ -247,16 +246,7 @@ browserify(myFiles, {
     </div>
 <div class="manual-card-wrap" data-ice="cards">
       <div class="manual-card">
-        <div data-ice="card"><h1>Testing</h1><p><code>influx</code> is tested primarily with a suite of unit tests in additional to functional tests which require an InfluxDB instance to run. In order to check authentication related tests, the InfluxDB instance must have both HTTP and <code>/ping</code> authentication enabled and a <code>root:root</code> user must exist.</p><p>The recommended way of running Influx is use their official Docker image:</p><pre><code><code class="source-code prettyprint">docker run -d --name influxdb \
-  -p 8083:8083 -p 8086:8086 --expose 8090 --expose 8099 \
-  -e INFLUXDB_HTTP_AUTH_ENABLED=true \
-  -e INFLUXDB_HTTP_PING_AUTH_ENABLED=true \
-  influxdb:1.8
-
-docker exec influxdb influx -execute &quot;CREATE USER root WITH PASSWORD &apos;root&apos; WITH ALL PRIVILEGES&quot;</code>
-</code></pre><p>Alternately, you can use a local installation of the package. If you would like to contribute and don&apos;t want to set up a full Influx testing environment, you can run solely unit tests and linting via <code>npm-run-all test:unit test:lint</code>, which do not require anything other than an <code>npm install</code>.</p><p>When running tests you can configure where Influx lives by setting an environment variable which is a valid host to pass into the <a href="https://node-influx.github.io/typedef/index.html#static-typedef-IClusterConfig">IClusterConfig</a> object.</p><pre><code><code class="source-code prettyprint">&#x279C;  node-influx git:(master) export INFLUX_HOST=&apos;{&quot;host&quot;:&quot;127.0.0.1&quot;,&quot;port&quot;:12345}&apos;
-&#x279C;  node-influx git:(master) npm test</code>
-</code></pre><p>You can run <code>npm run test:watch</code> to watch files and automatically re-run tests when they change.</p></div>
+        <div data-ice="card"><h1>Testing</h1><p>Use a disposable database instance. The integration tests recreate the database and change users. See the <a href="/docs/documents/examples_testing.html">current testing guide</a> for setup instructions.</p></div>
         <a data-ice="link" href="manual/testing.html"></a>
       </div>
     </div>
